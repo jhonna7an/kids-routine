@@ -14,8 +14,9 @@
    COLOUR warm cream ground, deep ink; each activity owns one bright colour; yellow/red for warnings
    TYPE Fredoka (round, kid-friendly display) + Nunito
    LAYOUT TV/laptop: now-card left 62%, clock + day ladder right; phone: clock, card, list stacked */
-:root{color-scheme:light dark;--bg:light-dark(#fff6e6,#14121f);--ink:light-dark(#1d1a2b,#f6f1ff);--soft:light-dark(#6d6680,#b7b0c9);--card:light-dark(#ffffff,#211e31);--line:light-dark(#efe2c8,#2f2b44)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff6e6;--ink:#1d1a2b;--soft:#6d6680;--card:#ffffff;--line:#efe2c8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#14121f;--ink:#f6f1ff;--soft:#b7b0c9;--card:#211e31;--line:#2f2b44}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14121f;--ink:#f6f1ff;--soft:#b7b0c9;--card:#211e31;--line:#2f2b44}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -27,7 +28,7 @@ h1,h2,.f{font-family:Fredoka,Nunito,sans-serif;letter-spacing:-.01em}
 .tag{font:600 clamp(18px,1.8vw,30px)/1 Fredoka,sans-serif;opacity:.92;display:flex;gap:.5em;align-items:center;flex-wrap:wrap;position:relative;z-index:1}
 .tag b{background:#ffffff33;padding:.3em .7em;border-radius:99px;white-space:nowrap}
 .hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.5vw,44px);align-items:center;position:relative;z-index:1}
-.ico{width:clamp(110px,15vw,280px);aspect-ratio:1;border-radius:50%;background:#ffffff2e;display:grid;place-items:center}
+.ico{width:clamp(110px,15vw,280px);height:clamp(110px,15vw,280px);border-radius:50%;background:#ffffff2e;display:grid;place-items:center}
 .ico svg{width:72%;height:72%}
 .name{font-size:clamp(40px,6.2vw,120px);line-height:1.02;margin:0;font-weight:700}
 .range{font:600 clamp(20px,2.4vw,44px)/1.2 Fredoka,sans-serif;margin-top:.3em;opacity:.95;white-space:nowrap}
@@ -39,12 +40,12 @@ h1,h2,.f{font-family:Fredoka,Nunito,sans-serif;letter-spacing:-.01em}
 .alert.red{background:#ff3b3b;color:#fff}
 .alert.red{animation:pulse 1.1s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.025)}}
-.ov{position:fixed;inset:0;z-index:8;background:var(--c);color:#fff;display:grid;place-items:center;text-align:center;overflow:hidden;padding:24px;cursor:pointer;animation:ovin .5s ease-out}
-.ov .big{width:min(42vh,42vw);aspect-ratio:1;border-radius:50%;background:#ffffff2e;display:grid;place-items:center;margin:0 auto;animation:pop .9s cubic-bezier(.2,1.6,.4,1) both,bob 1.6s ease-in-out .9s infinite}
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:8;background:var(--c);color:#fff;display:grid;place-items:center;text-align:center;overflow:hidden;padding:24px;cursor:pointer;animation:ovin .5s ease-out}
+.ov .big{width:42vh;height:42vh;border-radius:50%;background:#ffffff2e;display:grid;place-items:center;margin:0 auto;animation:pop .9s cubic-bezier(.2,1.6,.4,1) both,bob 1.6s ease-in-out .9s infinite}
 .ov .big svg{width:72%;height:72%}
-.ov .num{font:700 min(26vh,26vw)/1 Fredoka,sans-serif}
-.ov h2{font-size:clamp(48px,8.5vw,170px);margin:.12em 0 0;line-height:1}
-.ov p{font:700 clamp(26px,3.6vw,68px)/1.1 Fredoka,sans-serif;margin:.2em 0 0}
+.ov .num{font-family:Fredoka,sans-serif;font-weight:700;line-height:1;font-size:26vh}
+.ov h2{font-size:8vw;margin:.12em 0 0;line-height:1}
+.ov p{font-family:Fredoka,sans-serif;font-weight:700;line-height:1.1;font-size:3.4vw;margin:.2em 0 0}
 .ov.red .big{animation:pop .9s cubic-bezier(.2,1.6,.4,1) both,shake .5s ease-in-out .9s infinite}
 .cf{position:absolute;top:-6vh;width:1.3vw;height:2.4vw;min-width:10px;min-height:18px;border-radius:3px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(118vh) rotate(760deg)}}
@@ -71,7 +72,7 @@ button{font:700 16px Nunito,sans-serif;min-height:44px;padding:0 16px;border-rad
 button:hover{border-color:var(--soft)}button:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
 button.on{background:#2bb673;border-color:#2bb673;color:#fff}
 .note{font-size:13px;color:var(--soft);align-self:center}
-.ed{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:9}
+.ed{position:fixed;top:0;right:0;bottom:0;left:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:9}
 .ed>div{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;width:min(980px,100%);max-height:92vh;overflow:auto}
 .ed h2{margin:0 0 4px;font-size:30px}
 .er{display:grid;grid-template-columns:minmax(0,2fr) 104px 104px minmax(0,1.1fr) 56px auto auto;gap:8px;align-items:center;padding-block:6px;border-bottom:1px solid var(--line)}
@@ -79,6 +80,30 @@ button.on{background:#2bb673;border-color:#2bb673;color:#fff}
 .er input[type=color]{padding:2px}
 .er label{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:14px}
 .eh{font-size:13px;color:var(--soft);border:0}
+/* TV mode: fixed 1920x1080 board scaled to the screen; px values so older TV browsers render it */
+.tv body{overflow:hidden}
+.tv .app{position:absolute;top:0;left:0;width:1920px;height:1080px;min-height:0;transform-origin:0 0;grid-template-columns:1.65fr 1fr;grid-column-gap:32px;padding:36px 48px}
+.tv .now{border-radius:48px;padding:50px;grid-row-gap:22px}
+.tv .now::after{width:560px;height:560px}
+.tv .tag,.tv .name,.tv .range,.tv .left,.tv .alert,.tv .time,.tv .row .t{font-family:Fredoka,Nunito,sans-serif;font-weight:700}
+.tv .tag{font-size:30px;line-height:1.2}
+.tv .hero{grid-column-gap:40px}
+.tv .ico{width:260px;height:260px}
+.tv .name{font-size:108px;line-height:1.02}
+.tv .range{font-size:42px;line-height:1.2}
+.tv .left{font-size:62px;line-height:1}
+.tv .left small{font-size:26px;line-height:1.3;font-family:Nunito,sans-serif}
+.tv .bar{height:50px}
+.tv .alert{font-size:42px;line-height:1.15}
+.tv .side{grid-row-gap:20px;min-height:0}
+.tv .clock{border-radius:40px;padding:22px 32px}
+.tv .time{font-size:136px;line-height:1}
+.tv .date{font-size:30px}
+.tv .list{border-radius:40px;padding:16px;min-height:0}
+.tv .row{font-size:27px;padding:10px 16px}
+.tv .row.cur{font-size:30px}
+.tv .side .note{display:none}
+.tv button{font-size:18px}
 @media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{grid-template-rows:auto;order:-1}.side .list{order:2}.side .tools{order:3}}
 @media (max-width:700px){.er{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.er>:first-child{grid-column:1/-1}.eh{display:none}.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -216,6 +241,8 @@ $('demo').onclick=()=>{if(demoT.length){stopDemo();$('real').click();return}
   steps.forEach((t,k)=>demoT.push(setTimeout(()=>{sim=((t%1440)+1440)%1440;tick()},k*9000)));
   demoT.push(setTimeout(()=>{stopDemo();$('real').click()},steps.length*9000));
 };
+function fit(){const tv=innerWidth>innerHeight&&innerWidth>=700,app=document.querySelector('.app');document.documentElement.classList.toggle('tv',tv);if(tv){const s=Math.min(innerWidth/1920,innerHeight/1080);app.style.transform='scale('+s+')';app.style.left=((innerWidth-1920*s)/2)+'px';app.style.top=((innerHeight-1080*s)/2)+'px'}else{app.style.transform='';app.style.left='';app.style.top=''}}
+window.addEventListener('resize',fit);fit();
 tick();setInterval(tick,1000);
 $('full').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
 let lock=null;async function wake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
