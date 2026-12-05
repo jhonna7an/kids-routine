@@ -1,0 +1,185 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rutina de los chicos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a playroom wall board for small kids, cheerful but readable from the sofa
+   IDEA a big classroom routine board: one giant card for "now", the day as a ladder of coloured stickers
+   PICTURE the current activity drawn large on its own colour field with a bar that empties
+   COLOUR warm cream ground, deep ink; each activity owns one bright colour; yellow/red for warnings
+   TYPE Fredoka (round, kid-friendly display) + Nunito
+   LAYOUT TV/laptop: now-card left 62%, clock + day ladder right; phone: clock, card, list stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fff6e6,#14121f);--ink:light-dark(#1d1a2b,#f6f1ff);--soft:light-dark(#6d6680,#b7b0c9);--card:light-dark(#ffffff,#211e31);--line:light-dark(#efe2c8,#2f2b44)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip}
+.app{min-height:100%;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(14px,2vw,32px);padding-block:clamp(14px,2.2vw,36px);padding-left:max(2.5vw,16px,env(safe-area-inset-left,0px));padding-right:max(2.5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,.f{font-family:Fredoka,Nunito,sans-serif;letter-spacing:-.01em}
+.now{--c:#2f7de1;background:var(--c);color:#fff;border-radius:clamp(22px,3vw,48px);padding:clamp(20px,3vw,56px);display:grid;grid-template-rows:auto 1fr auto;gap:clamp(12px,2vw,28px);position:relative;overflow:hidden;transition:background .6s}
+.now::after{content:"";position:absolute;right:-8%;top:-18%;width:55%;aspect-ratio:1;border-radius:50%;background:#ffffff1f}
+.tag{font:600 clamp(18px,1.8vw,30px)/1 Fredoka,sans-serif;opacity:.92;display:flex;gap:.5em;align-items:center;flex-wrap:wrap;position:relative;z-index:1}
+.tag b{background:#ffffff33;padding:.3em .7em;border-radius:99px;white-space:nowrap}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.5vw,44px);align-items:center;position:relative;z-index:1}
+.ico{width:clamp(110px,15vw,280px);aspect-ratio:1;border-radius:50%;background:#ffffff2e;display:grid;place-items:center}
+.ico svg{width:72%;height:72%}
+.name{font-size:clamp(40px,6.2vw,120px);line-height:1.02;margin:0;font-weight:700}
+.range{font:600 clamp(20px,2.4vw,44px)/1.2 Fredoka,sans-serif;margin-top:.3em;opacity:.95;white-space:nowrap}
+.left{font:700 clamp(28px,3.6vw,68px)/1 Fredoka,sans-serif;position:relative;z-index:1}
+.left small{display:block;font:600 clamp(16px,1.5vw,26px)/1.3 Nunito,sans-serif;opacity:.9;margin-bottom:.35em}
+.bar{height:clamp(26px,3vw,54px);border-radius:99px;background:#00000026;overflow:hidden;margin-top:.45em;position:relative}
+.bar i{display:block;height:100%;width:100%;border-radius:99px;background:#fff;transition:width 1s linear}
+.alert{position:relative;z-index:1;border-radius:22px;padding:.55em .9em;font:700 clamp(22px,2.6vw,48px)/1.15 Fredoka,sans-serif;background:#ffd23f;color:#3a2a00;display:flex;align-items:center;gap:.5em}
+.alert.red{background:#ff3b3b;color:#fff}
+.alert.red{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.025)}}
+@media (prefers-reduced-motion:reduce){.alert.red{animation:none}.bar i{transition:none}}
+.side{display:grid;grid-template-rows:auto 1fr auto;gap:clamp(12px,1.6vw,24px)}
+.clock{background:var(--card);border-radius:clamp(20px,2.4vw,40px);padding:clamp(14px,1.6vw,28px) clamp(18px,2vw,34px);border:3px solid var(--line)}
+.time{font:700 clamp(56px,7vw,150px)/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.date{font-size:clamp(18px,1.6vw,30px);color:var(--soft);text-transform:capitalize}
+.list{background:var(--card);border-radius:clamp(20px,2.4vw,40px);border:3px solid var(--line);padding:clamp(10px,1.2vw,20px);display:grid;align-content:start;gap:6px;overflow:auto}
+.row{display:grid;grid-template-columns:max-content auto minmax(0,1fr);gap:clamp(10px,1vw,18px);align-items:center;padding:clamp(6px,.7vw,12px) clamp(8px,.9vw,16px);border-radius:18px;font-size:clamp(17px,1.45vw,28px)}
+.row .t{font:600 1em/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--soft)}
+.row .d{width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;color:#fff}
+.row .d svg{width:70%;height:70%}
+.row .n{font-weight:800;overflow-wrap:anywhere}
+.row.past{opacity:.4}.row.past .n{text-decoration:line-through;text-decoration-thickness:2px}
+.row.cur{background:var(--c);color:#fff;font-size:clamp(19px,1.7vw,32px)}.row.cur .t{color:#fff}.row.cur .d{background:#ffffff40!important}
+.row.nxt{outline:3px dashed var(--c);outline-offset:-3px}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+button{font:700 16px Nunito,sans-serif;min-height:44px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--soft)}button:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+button.on{background:#2bb673;border-color:#2bb673;color:#fff}
+.note{font-size:13px;color:var(--soft);align-self:center}
+.ed{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:9}
+.ed>div{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;width:min(980px,100%);max-height:92vh;overflow:auto}
+.ed h2{margin:0 0 4px;font-size:30px}
+.er{display:grid;grid-template-columns:minmax(0,2fr) 104px 104px minmax(0,1.1fr) 56px auto auto;gap:8px;align-items:center;padding-block:6px;border-bottom:1px solid var(--line)}
+.er input,.er select{font:600 16px Nunito,sans-serif;min-height:42px;padding:0 8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.er input[type=color]{padding:2px}
+.er label{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:14px}
+.eh{font-size:13px;color:var(--soft);border:0}
+@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{grid-template-rows:auto;order:-1}.side .list{order:2}.side .tools{order:3}}
+@media (max-width:700px){.er{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.er>:first-child{grid-column:1/-1}.eh{display:none}.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div class="app">
+  <section class="now" id="now">
+    <div class="tag" id="tag">Ahora</div>
+    <div class="hero">
+      <div class="ico" id="ico"></div>
+      <div><h1 class="name" id="name">…</h1><div class="range" id="range"></div></div>
+    </div>
+    <div>
+      <div class="alert" id="alert" hidden></div>
+      <div class="left" id="left"></div>
+    </div>
+  </section>
+  <aside class="side">
+    <div class="clock"><div class="time" id="time">--:--</div><div class="date" id="date"></div></div>
+    <div class="list" id="list"></div>
+    <div class="tools">
+      <button id="full">Pantalla completa</button>
+      <button id="snd">Activar sonido</button>
+      <button id="edit">Editar rutina</button>
+    </div>
+  </aside>
+</div>
+
+<div class="ed" id="ed" hidden><div>
+  <h2>Editar rutina</h2>
+  <p class="note">Los cambios se guardan en esta tele (en este navegador). "L a V" = solo días de semana.</p>
+  <div class="er eh"><span>Actividad</span><span>Desde</span><span>Hasta</span><span>Dibujo</span><span>Color</span><span>Días</span><span></span></div>
+  <div id="rows"></div>
+  <div class="tools" style="margin-top:14px">
+    <button id="add">+ Agregar actividad</button>
+    <button id="reset">Volver a la rutina inicial</button>
+    <button id="save" class="on">Guardar</button>
+    <button id="cancel">Cancelar</button>
+  </div>
+</div></div>
+
+<script>
+{
+const ICONS={
+escuela:'<svg viewBox="0 0 64 64"><path d="M32 6v10" stroke="#fff" stroke-width="3"/><path d="M32 6h12l-3 4 3 4H32z" fill="#ffd23f"/><path d="M8 30 32 16l24 14z" fill="#fff"/><rect x="12" y="30" width="40" height="26" rx="2" fill="#fff"/><rect x="27" y="40" width="10" height="16" rx="5" fill="currentColor" opacity=".55"/><rect x="16" y="35" width="8" height="8" rx="2" fill="currentColor" opacity=".45"/><rect x="40" y="35" width="8" height="8" rx="2" fill="currentColor" opacity=".45"/></svg>',
+comida:'<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="20" fill="#fff"/><circle cx="32" cy="34" r="13" fill="currentColor" opacity=".3"/><circle cx="28" cy="31" r="4" fill="#ffd23f"/><circle cx="36" cy="37" r="3.5" fill="#2bb673"/><path d="M6 12v14M3 12v8q3 4 6 0v-8M6 26v26" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M58 12q-6 6 0 18v22" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>',
+juego:'<svg viewBox="0 0 64 64"><rect x="6" y="36" width="20" height="20" rx="3" fill="#fff"/><rect x="28" y="36" width="20" height="20" rx="3" fill="#ffd23f"/><rect x="16" y="14" width="20" height="20" rx="3" fill="#fff" opacity=".85"/><text x="16" y="51" font-size="13" font-weight="800" fill="currentColor" font-family="Fredoka,sans-serif">A</text><circle cx="50" cy="20" r="10" fill="#fff"/><path d="M40 20h20M50 10v20" stroke="currentColor" stroke-width="2" opacity=".5"/></svg>',
+plaza:'<svg viewBox="0 0 64 64"><circle cx="50" cy="13" r="7" fill="#ffd23f"/><rect x="16" y="34" width="5" height="22" fill="#fff" opacity=".8"/><circle cx="18" cy="26" r="13" fill="#fff"/><path d="M34 56V26h5v30M34 30h14l10 26" stroke="#fff" stroke-width="4" stroke-linejoin="round" fill="none"/><path d="M34 40h5M34 48h5" stroke="#fff" stroke-width="3"/><path d="M2 57h60" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+bano:'<svg viewBox="0 0 64 64"><path d="M6 32h52v6a14 14 0 0 1-14 14H20A14 14 0 0 1 6 38z" fill="#fff"/><path d="M12 32V14a6 6 0 0 1 12 0" stroke="#fff" stroke-width="3.5" fill="none"/><circle cx="34" cy="24" r="6" fill="#fff" opacity=".85"/><circle cx="45" cy="18" r="4" fill="#fff" opacity=".7"/><circle cx="50" cy="27" r="3" fill="#fff" opacity=".6"/><path d="M18 52l-3 6M46 52l3 6" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>',
+dormir:'<svg viewBox="0 0 64 64"><path d="M40 8a24 24 0 1 0 18 34A20 20 0 0 1 40 8z" fill="#fff"/><path d="M50 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd23f"/><text x="20" y="40" font-size="14" font-weight="800" fill="currentColor" opacity=".55" font-family="Fredoka,sans-serif">zz</text></svg>',
+tarea:'<svg viewBox="0 0 64 64"><path d="M8 14q12-4 24 4v38q-12-8-24-4z" fill="#fff"/><path d="M56 14q-12-4-24 4v38q12-8 24-4z" fill="#fff" opacity=".8"/><path d="M14 26h12M14 33h12M38 26h12M38 33h12" stroke="currentColor" stroke-width="2.5" opacity=".45"/></svg>',
+tele:'<svg viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="34" rx="5" fill="#fff"/><path d="M28 24l12 7-12 7z" fill="currentColor" opacity=".6"/><path d="M22 6l10 8 10-8M20 56h24" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>',
+libre:'<svg viewBox="0 0 64 64"><path d="M32 6l7.6 16.4L58 24.6 44.6 37 48 55 32 46l-16 9 3.4-18L6 24.6l18.4-2.2z" fill="#fff"/></svg>'};
+const INAMES={escuela:'Escuela',comida:'Comida',juego:'Juego',plaza:'Plaza',bano:'Baño',dormir:'Dormir',tarea:'Tarea / leer',tele:'Tele',libre:'Estrella'};
+const PUSH={comida:['¡Vamos terminando de comer!','¡Últimos bocados, a terminar el plato!'],plaza:['¡Pronto volvemos a casa!','¡Últimos juegos en la plaza!'],juego:['¡Se termina el juego, a ordenar!','¡A guardar los juguetes!'],bano:['¡Vamos saliendo del baño!','¡A secarse y ponerse el pijama!'],dormir:['¡Ya casi a la cama!','¡A la cama!'],escuela:['¡Ya casi termina la escuela!','¡Ya salen de la escuela!']};
+const DEF=[
+{n:'Escuela',s:'07:30',e:'13:00',i:'escuela',c:'#2f7de1',w:1},
+{n:'Almuerzo',s:'13:30',e:'15:30',i:'comida',c:'#ff7a1a',w:0},
+{n:'Juego con papás',s:'16:00',e:'17:00',i:'juego',c:'#e6397a',w:0},
+{n:'Plaza',s:'17:00',e:'18:00',i:'plaza',c:'#20a865',w:0},
+{n:'Baño',s:'19:00',e:'19:45',i:'bano',c:'#13a7bd',w:0},
+{n:'Cena',s:'20:00',e:'21:00',i:'comida',c:'#e0a100',w:0},
+{n:'A dormir',s:'21:30',e:'22:00',i:'dormir',c:'#6a4fd6',w:0}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let acts;
+try{acts=JSON.parse(localStorage.getItem('rutina'))}catch(e){}
+if(!Array.isArray(acts)||!acts.length)acts=DEF.map(a=>({...a}));
+const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const fmtLeft=m=>{m=Math.ceil(m);if(m<=1)return'menos de 1 minuto';const h=Math.floor(m/60),r=m%60;return h?(h+(h>1?' horas':' hora')+(r?' y '+r+' min':'')):(m+' minutos')};
+let sound=false,ac=null,lastKey='';
+function beep(n){if(!sound||!ac)return;try{for(let k=0;k<n;k++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.35;o.frequency.value=k%2?1046:784;o.type='sine';g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.32)}}catch(e){}}
+function today(){const d=new Date().getDay(),we=d===0||d===6;return acts.filter(a=>!(a.w&&we)).map(a=>({...a,a:toMin(a.s),b:toMin(a.e)})).sort((x,y)=>x.a-y.a)}
+function tick(){
+  const d=new Date(),now=d.getHours()*60+d.getMinutes()+d.getSeconds()/60;
+  $('time').textContent=d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false});
+  $('date').textContent=d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+  const L=today(),cur=L.find(a=>now>=a.a&&now<a.b),nxt=L.find(a=>a.a>now);
+  const card=$('now'),al=$('alert');let key='';
+  if(cur){
+    const left=cur.b-now,frac=left/(cur.b-cur.a);
+    card.style.setProperty('--c',cur.c);
+    $('tag').innerHTML='Ahora toca'+(nxt?' <b>Después: '+esc(nxt.n)+'</b>':'');
+    $('ico').innerHTML=ICONS[cur.i]||ICONS.libre;$('ico').style.color=cur.c;
+    $('name').textContent=cur.n;$('range').textContent='de '+cur.s+' a '+cur.e;
+    $('left').innerHTML='<small>Tiempo que queda</small>'+fmtLeft(left)+'<div class="bar"><i style="width:'+(frac*100).toFixed(2)+'%"></i></div>';
+    const p=PUSH[cur.i]||['¡Vamos terminando!','¡Se termina el tiempo, apurate!'];
+    if(left<=5){al.hidden=false;al.className='alert red';al.textContent='⏰ '+p[1];key=cur.n+'5'}
+    else if(left<=15){al.hidden=false;al.className='alert';al.textContent='Quedan 15 minutos. '+p[0];key=cur.n+'15'}
+    else al.hidden=true;
+  }else{
+    al.hidden=true;card.style.setProperty('--c',nxt?'#8a7fa8':'#3b3566');
+    $('ico').innerHTML=nxt?ICONS.libre:ICONS.dormir;$('ico').style.color='#8a7fa8';
+    if(nxt){const w=nxt.a-now;
+      $('tag').innerHTML='Ahora <b>Después: '+esc(nxt.n)+'</b>';
+      $('name').textContent='Tiempo libre';$('range').textContent='hasta las '+nxt.s;
+      $('left').innerHTML='<small>Falta para '+esc(nxt.n)+'</small>'+fmtLeft(w);
+      if(w<=5){al.hidden=false;al.className='alert';al.textContent='¡Preparados! En '+Math.ceil(w)+' min empieza '+nxt.n;key=nxt.n+'pre'}
+    }else{$('tag').textContent='Fin del día';$('name').textContent='Hasta mañana';$('range').textContent='Buenas noches';$('left').innerHTML='';}
+  }
+  if(key&&key!==lastKey){beep(key.endsWith('5')&&!key.endsWith('15')?4:2)}lastKey=key;
+  $('list').innerHTML=L.map(a=>{const st=now>=a.b?'past':(a===cur?'cur':(a===nxt&&!cur?'nxt':''));
+    return '<div class="row '+st+'" style="--c:'+esc(a.c)+'"><span class="t">'+esc(a.s)+' – '+esc(a.e)+'</span><span class="d" style="background:'+esc(a.c)+'">'+(ICONS[a.i]||ICONS.libre)+'</span><span class="n">'+esc(a.n)+'</span></div>'}).join('')||'<p class="note">No hay actividades para hoy.</p>';
+}
+tick();setInterval(tick,1000);
+$('full').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+let lock=null;async function wake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake()});wake();
+$('snd').onclick=()=>{sound=!sound;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}$('snd').classList.toggle('on',sound);$('snd').textContent=sound?'Sonido activado':'Activar sonido';if(sound)beep(2)};
+let draft=[];
+function rowsHtml(){$('rows').innerHTML=draft.map((a,k)=>'<div class="er" data-k="'+k+'"><input id="n'+k+'" value="'+esc(a.n)+'" aria-label="Actividad"><input id="s'+k+'" type="time" value="'+esc(a.s)+'" aria-label="Desde"><input id="e'+k+'" type="time" value="'+esc(a.e)+'" aria-label="Hasta"><select id="i'+k+'" aria-label="Dibujo">'+Object.keys(INAMES).map(x=>'<option value="'+x+'"'+(x===a.i?' selected':'')+'>'+INAMES[x]+'</option>').join('')+'</select><input id="c'+k+'" type="color" value="'+esc(a.c)+'" aria-label="Color"><label><input id="w'+k+'" type="checkbox"'+(a.w?' checked':'')+' style="min-height:auto;width:auto"> L a V</label><button data-del="'+k+'" aria-label="Borrar">Borrar</button></div>').join('')}
+function readRows(){draft=draft.map((a,k)=>({n:$('n'+k).value.trim()||'Actividad',s:$('s'+k).value||'00:00',e:$('e'+k).value||'00:00',i:$('i'+k).value,c:$('c'+k).value,w:$('w'+k).checked?1:0}))}
+$('edit').onclick=()=>{draft=acts.map(a=>({...a}));rowsHtml();$('ed').hidden=false};
+$('cancel').onclick=()=>{$('ed').hidden=true};
+$('add').onclick=()=>{readRows();draft.push({n:'Nueva actividad',s:'18:00',e:'19:00',i:'libre',c:'#f05a28',w:0});rowsHtml()};
+$('reset').onclick=()=>{draft=DEF.map(a=>({...a}));rowsHtml()};
+$('rows').onclick=e=>{const k=e.target.dataset.del;if(k!==undefined){readRows();draft.splice(+k,1);rowsHtml()}};
+$('save').onclick=()=>{readRows();const bad=draft.find(a=>toMin(a.e)<=toMin(a.s));if(bad){alertBox('"'+bad.n+'": la hora de fin tiene que ser después del inicio.');return}acts=draft;try{localStorage.setItem('rutina',JSON.stringify(acts))}catch(e){}$('ed').hidden=true;lastKey='';tick()};
+function alertBox(m){let p=document.querySelector('#ed .err');if(!p){p=document.createElement('p');p.className='err';p.style.cssText='color:#e0302a;font-weight:800';$('rows').after(p)}p.textContent=m}
+}
+</script>
+
+</body></html>
