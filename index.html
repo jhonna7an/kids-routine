@@ -1,4 +1,8 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rutina de los chicos</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,6 +17,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff6e6,#14121f);--ink:light-dark(#1d1a2b,#f6f1ff);--soft:light-dark(#6d6680,#b7b0c9);--card:light-dark(#ffffff,#211e31);--line:light-dark(#efe2c8,#2f2b44)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip}
 .app{min-height:100%;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(14px,2vw,32px);padding-block:clamp(14px,2.2vw,36px);padding-left:max(2.5vw,16px,env(safe-area-inset-left,0px));padding-right:max(2.5vw,16px,env(safe-area-inset-right,0px))}
@@ -34,7 +39,20 @@ h1,h2,.f{font-family:Fredoka,Nunito,sans-serif;letter-spacing:-.01em}
 .alert.red{background:#ff3b3b;color:#fff}
 .alert.red{animation:pulse 1.1s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.025)}}
-@media (prefers-reduced-motion:reduce){.alert.red{animation:none}.bar i{transition:none}}
+.ov{position:fixed;inset:0;z-index:8;background:var(--c);color:#fff;display:grid;place-items:center;text-align:center;overflow:hidden;padding:24px;cursor:pointer;animation:ovin .5s ease-out}
+.ov .big{width:min(42vh,42vw);aspect-ratio:1;border-radius:50%;background:#ffffff2e;display:grid;place-items:center;margin:0 auto;animation:pop .9s cubic-bezier(.2,1.6,.4,1) both,bob 1.6s ease-in-out .9s infinite}
+.ov .big svg{width:72%;height:72%}
+.ov .num{font:700 min(26vh,26vw)/1 Fredoka,sans-serif}
+.ov h2{font-size:clamp(48px,8.5vw,170px);margin:.12em 0 0;line-height:1}
+.ov p{font:700 clamp(26px,3.6vw,68px)/1.1 Fredoka,sans-serif;margin:.2em 0 0}
+.ov.red .big{animation:pop .9s cubic-bezier(.2,1.6,.4,1) both,shake .5s ease-in-out .9s infinite}
+.cf{position:absolute;top:-6vh;width:1.3vw;height:2.4vw;min-width:10px;min-height:18px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(118vh) rotate(760deg)}}
+@keyframes pop{from{transform:scale(0) rotate(-25deg)}to{transform:scale(1)}}
+@keyframes bob{50%{transform:translateY(-5%) rotate(5deg)}}
+@keyframes shake{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes ovin{from{opacity:0;transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.alert.red{animation:none}.bar i{transition:none}.ov,.ov *{animation:none!important}.cf{display:none}}
 .side{display:grid;grid-template-rows:auto 1fr auto;gap:clamp(12px,1.6vw,24px)}
 .clock{background:var(--card);border-radius:clamp(20px,2.4vw,40px);padding:clamp(14px,1.6vw,28px) clamp(18px,2vw,34px);border:3px solid var(--line)}
 .time{font:700 clamp(56px,7vw,150px)/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -64,6 +82,8 @@ button.on{background:#2bb673;border-color:#2bb673;color:#fff}
 @media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{grid-template-rows:auto;order:-1}.side .list{order:2}.side .tools{order:3}}
 @media (max-width:700px){.er{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.er>:first-child{grid-column:1/-1}.eh{display:none}.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
+</head>
+<body>
 
 <div class="app">
   <section class="now" id="now">
@@ -84,13 +104,18 @@ button.on{background:#2bb673;border-color:#2bb673;color:#fff}
       <button id="full">Pantalla completa</button>
       <button id="snd">Activar sonido</button>
       <button id="edit">Editar rutina</button>
+      <button id="demo">▶ Ver demo</button>
+      <button id="real" class="on" hidden>Volver a la hora real</button>
+      <span class="note">Prueba: tocá una franja de la lista para verla. Tocala otra vez para ver el aviso de 15 min y el de 5 min. Con el sonido activado, además lo dice en voz alta.</span>
     </div>
   </aside>
 </div>
 
+<div class="ov" id="ov" hidden></div>
+
 <div class="ed" id="ed" hidden><div>
   <h2>Editar rutina</h2>
-  <p class="note">Los cambios se guardan en esta tele (en este navegador). "L a V" = solo días de semana.</p>
+  <p class="note">Los cambios se guardan en esta tele (en este navegador). "L a V" = solo días de semana. Si el fin es antes que el inicio, sigue hasta el día siguiente.</p>
   <div class="er eh"><span>Actividad</span><span>Desde</span><span>Hasta</span><span>Dibujo</span><span>Color</span><span>Días</span><span></span></div>
   <div id="rows"></div>
   <div class="tools" style="margin-top:14px">
@@ -112,43 +137,46 @@ bano:'<svg viewBox="0 0 64 64"><path d="M6 32h52v6a14 14 0 0 1-14 14H20A14 14 0 
 dormir:'<svg viewBox="0 0 64 64"><path d="M40 8a24 24 0 1 0 18 34A20 20 0 0 1 40 8z" fill="#fff"/><path d="M50 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd23f"/><text x="20" y="40" font-size="14" font-weight="800" fill="currentColor" opacity=".55" font-family="Fredoka,sans-serif">zz</text></svg>',
 tarea:'<svg viewBox="0 0 64 64"><path d="M8 14q12-4 24 4v38q-12-8-24-4z" fill="#fff"/><path d="M56 14q-12-4-24 4v38q12-8 24-4z" fill="#fff" opacity=".8"/><path d="M14 26h12M14 33h12M38 26h12M38 33h12" stroke="currentColor" stroke-width="2.5" opacity=".45"/></svg>',
 tele:'<svg viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="34" rx="5" fill="#fff"/><path d="M28 24l12 7-12 7z" fill="currentColor" opacity=".6"/><path d="M22 6l10 8 10-8M20 56h24" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>',
+despertar:'<svg viewBox="0 0 64 64"><path d="M4 50h56" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M14 50a18 18 0 0 1 36 0z" fill="#ffd23f"/><path d="M32 8v10M10 22l7 7M54 22l-7 7M2 38h8M62 38h-8" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>',
 libre:'<svg viewBox="0 0 64 64"><path d="M32 6l7.6 16.4L58 24.6 44.6 37 48 55 32 46l-16 9 3.4-18L6 24.6l18.4-2.2z" fill="#fff"/></svg>'};
-const INAMES={escuela:'Escuela',comida:'Comida',juego:'Juego',plaza:'Plaza',bano:'Baño',dormir:'Dormir',tarea:'Tarea / leer',tele:'Tele',libre:'Estrella'};
-const PUSH={comida:['¡Vamos terminando de comer!','¡Últimos bocados, a terminar el plato!'],plaza:['¡Pronto volvemos a casa!','¡Últimos juegos en la plaza!'],juego:['¡Se termina el juego, a ordenar!','¡A guardar los juguetes!'],bano:['¡Vamos saliendo del baño!','¡A secarse y ponerse el pijama!'],dormir:['¡Ya casi a la cama!','¡A la cama!'],escuela:['¡Ya casi termina la escuela!','¡Ya salen de la escuela!']};
+const INAMES={despertar:'Despertar',escuela:'Escuela',comida:'Comida',juego:'Juego',plaza:'Plaza',bano:'Baño',dormir:'Dormir',tarea:'Tarea / leer',tele:'Tele',libre:'Estrella'};
+const PUSH={despertar:['¡Vamos, a vestirse y desayunar!','¡Ya salimos para la escuela!'],bano:['¡Vamos terminando la cena y el baño!','¡A ponerse el pijama!'],comida:['¡Vamos terminando de comer!','¡Últimos bocados, a terminar el plato!'],plaza:['¡Pronto volvemos a casa!','¡Últimos juegos en la plaza!'],juego:['¡Se termina el juego, a ordenar!','¡A guardar los juguetes!'],dormir:['¡Ya casi a la cama!','¡A la cama!'],escuela:['¡Ya casi termina la escuela!','¡Ya salen de la escuela!']};
 const DEF=[
+{n:'¡Arriba! A prepararse',s:'06:30',e:'07:30',i:'despertar',c:'#f08a00',w:1},
 {n:'Escuela',s:'07:30',e:'13:00',i:'escuela',c:'#2f7de1',w:1},
 {n:'Almuerzo',s:'13:30',e:'15:30',i:'comida',c:'#ff7a1a',w:0},
 {n:'Juego con papás',s:'16:00',e:'17:00',i:'juego',c:'#e6397a',w:0},
-{n:'Plaza',s:'17:00',e:'18:00',i:'plaza',c:'#20a865',w:0},
-{n:'Baño',s:'19:00',e:'19:45',i:'bano',c:'#13a7bd',w:0},
-{n:'Cena',s:'20:00',e:'21:00',i:'comida',c:'#e0a100',w:0},
-{n:'A dormir',s:'21:30',e:'22:00',i:'dormir',c:'#6a4fd6',w:0}];
+{n:'Plaza',s:'17:00',e:'19:00',i:'plaza',c:'#20a865',w:0},
+{n:'Cena y baño',s:'19:00',e:'20:00',i:'bano',c:'#13a7bd',w:0},
+{n:'A dormir',s:'20:00',e:'06:30',i:'dormir',c:'#6a4fd6',w:0}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let acts;
-try{acts=JSON.parse(localStorage.getItem('rutina'))}catch(e){}
+try{acts=JSON.parse(localStorage.getItem('rutina3'))}catch(e){}
 if(!Array.isArray(acts)||!acts.length)acts=DEF.map(a=>({...a}));
 const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
 const fmtLeft=m=>{m=Math.ceil(m);if(m<=1)return'menos de 1 minuto';const h=Math.floor(m/60),r=m%60;return h?(h+(h>1?' horas':' hora')+(r?' y '+r+' min':'')):(m+' minutos')};
-let sound=false,ac=null,lastKey='';
+let sound=false,ac=null,lastKey='',prevCur;
 function beep(n){if(!sound||!ac)return;try{for(let k=0;k<n;k++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.35;o.frequency.value=k%2?1046:784;o.type='sine';g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.32)}}catch(e){}}
-function today(){const d=new Date().getDay(),we=d===0||d===6;return acts.filter(a=>!(a.w&&we)).map(a=>({...a,a:toMin(a.s),b:toMin(a.e)})).sort((x,y)=>x.a-y.a)}
+function today(){const d=new Date().getDay(),we=d===0||d===6;return acts.filter(a=>!(a.w&&we)).map(a=>({...a,a:toMin(a.s),b:toMin(a.e),o:toMin(a.e)<=toMin(a.s)})).sort((x,y)=>x.a-y.a)}
 function tick(){
-  const d=new Date(),now=d.getHours()*60+d.getMinutes()+d.getSeconds()/60;
-  $('time').textContent=d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false});
+  const d=new Date(),now=sim!==null?sim:d.getHours()*60+d.getMinutes()+d.getSeconds()/60;
+  $('time').textContent=sim!==null?String(Math.floor(sim/60)%24).padStart(2,'0')+':'+String(Math.floor(sim%60)).padStart(2,'0'):d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false});
+  $('real').hidden=sim===null;
   $('date').textContent=d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
-  const L=today(),cur=L.find(a=>now>=a.a&&now<a.b),nxt=L.find(a=>a.a>now);
-  const card=$('now'),al=$('alert');let key='';
+  const L=today(),cur=L.find(a=>a.o?(now>=a.a||now<a.b):(now>=a.a&&now<a.b)),nxt=L.find(a=>a.a>now);
+  const card=$('now'),al=$('alert');let key='',msg='';
   if(cur){
-    const left=cur.b-now,frac=left/(cur.b-cur.a);
+    const left=cur.o?(cur.b-now+1440)%1440:cur.b-now,frac=left/(cur.o?cur.b-cur.a+1440:cur.b-cur.a);
     card.style.setProperty('--c',cur.c);
     $('tag').innerHTML='Ahora toca'+(nxt?' <b>Después: '+esc(nxt.n)+'</b>':'');
     $('ico').innerHTML=ICONS[cur.i]||ICONS.libre;$('ico').style.color=cur.c;
-    $('name').textContent=cur.n;$('range').textContent='de '+cur.s+' a '+cur.e;
+    $('name').textContent=cur.n;$('range').textContent='de '+cur.s+' a '+cur.e+(cur.o&&now>=cur.a?' (mañana)':'');
     $('left').innerHTML='<small>Tiempo que queda</small>'+fmtLeft(left)+'<div class="bar"><i style="width:'+(frac*100).toFixed(2)+'%"></i></div>';
-    const p=PUSH[cur.i]||['¡Vamos terminando!','¡Se termina el tiempo, apurate!'];
-    if(left<=5){al.hidden=false;al.className='alert red';al.textContent='⏰ '+p[1];key=cur.n+'5'}
-    else if(left<=15){al.hidden=false;al.className='alert';al.textContent='Quedan 15 minutos. '+p[0];key=cur.n+'15'}
+    const p=PUSH[cur.i]||['¡Vamos terminando!','¡Se termina el tiempo, apurate!'];msg=cur.n+'|'+cur.c+'|'+p[0]+'|'+p[1];
+    if(cur.i==='dormir')al.hidden=true;
+    else if(left<=5){al.hidden=false;al.className='alert red';al.textContent='⏰ '+p[1];key=cur.n+'|5'}
+    else if(left<=15){al.hidden=false;al.className='alert';al.textContent='Quedan 15 minutos. '+p[0];key=cur.n+'|15'}
     else al.hidden=true;
   }else{
     al.hidden=true;card.style.setProperty('--c',nxt?'#8a7fa8':'#3b3566');
@@ -157,18 +185,42 @@ function tick(){
       $('tag').innerHTML='Ahora <b>Después: '+esc(nxt.n)+'</b>';
       $('name').textContent='Tiempo libre';$('range').textContent='hasta las '+nxt.s;
       $('left').innerHTML='<small>Falta para '+esc(nxt.n)+'</small>'+fmtLeft(w);
-      if(w<=5){al.hidden=false;al.className='alert';al.textContent='¡Preparados! En '+Math.ceil(w)+' min empieza '+nxt.n;key=nxt.n+'pre'}
+      if(w<=5){al.hidden=false;al.className='alert';al.textContent='¡Preparados! En '+Math.ceil(w)+' min empieza '+nxt.n;key=nxt.n+'|pre';msg=nxt.n}
     }else{$('tag').textContent='Fin del día';$('name').textContent='Hasta mañana';$('range').textContent='Buenas noches';$('left').innerHTML='';}
   }
-  if(key&&key!==lastKey){beep(key.endsWith('5')&&!key.endsWith('15')?4:2)}lastKey=key;
-  $('list').innerHTML=L.map(a=>{const st=now>=a.b?'past':(a===cur?'cur':(a===nxt&&!cur?'nxt':''));
-    return '<div class="row '+st+'" style="--c:'+esc(a.c)+'"><span class="t">'+esc(a.s)+' – '+esc(a.e)+'</span><span class="d" style="background:'+esc(a.c)+'">'+(ICONS[a.i]||ICONS.libre)+'</span><span class="n">'+esc(a.n)+'</span></div>'}).join('')||'<p class="note">No hay actividades para hoy.</p>';
+  const cn=cur?cur.n:'';
+  if(prevCur!==undefined&&cur&&cn!==prevCur){
+    showOv('<div class="big">'+(ICONS[cur.i]||ICONS.libre)+'</div><p>¡Ahora toca!</p><h2>'+esc(cur.n)+'</h2>',cur.c,'',9,true);beep(3);speak('¡Ahora toca '+cur.n+'!');
+  }else if(prevCur!==undefined&&key&&key!==lastKey){
+    const m=msg.split('|');
+    if(key.endsWith('|15')){showOv('<div class="big"><span class="num">15</span></div><h2>¡Faltan 15 minutos!</h2><p>'+esc(m[2])+'</p>',m[1],'',7,false);beep(2);speak('Faltan quince minutos. '+m[2])}
+    else if(key.endsWith('|5')){showOv('<div class="big"><span class="num">5</span></div><h2>¡Últimos 5 minutos!</h2><p>'+esc(m[3])+'</p>','#ff3b3b','red',7,false);beep(4);speak('Últimos cinco minutos. '+m[3])}
+    else if(key.endsWith('|pre')){beep(2);speak('Preparados, ya empieza '+msg)}
+  }
+  prevCur=cn;lastKey=key;
+  lastL=L;
+  $('list').innerHTML=L.map((a,k)=>{const st=(!a.o&&now>=a.b)?'past':(a===cur?'cur':(a===nxt&&!cur?'nxt':''));
+    return '<div class="row '+st+'" data-k="'+k+'" title="Tocar para ver cómo se ve" style="cursor:pointer;--c:'+esc(a.c)+'"><span class="t">'+esc(a.s)+' – '+esc(a.e)+'</span><span class="d" style="background:'+esc(a.c)+'">'+(ICONS[a.i]||ICONS.libre)+'</span><span class="n">'+esc(a.n)+'</span></div>'}).join('')||'<p class="note">No hay actividades para hoy.</p>';
 }
+let sim=null,lastL=[],simK=-1,simStep=0;
+let ovT;function showOv(html,color,cls,secs,party){const o=$('ov');let cf='';if(party){const C=['#ffd23f','#ffffff','#ff7a1a','#2bd47d','#7fd4ff','#ff6fae'];for(let k=0;k<46;k++)cf+='<i class="cf" style="left:'+(Math.random()*100).toFixed(1)+'%;background:'+C[k%6]+';animation-duration:'+(2.6+Math.random()*2.4).toFixed(2)+'s;animation-delay:'+(Math.random()*1.5).toFixed(2)+'s"></i>'}o.className='ov '+cls;o.style.setProperty('--c',color);o.innerHTML='<div>'+html+'</div>'+cf;o.hidden=false;clearTimeout(ovT);ovT=setTimeout(()=>{o.hidden=true},secs*1000)}
+$('ov').onclick=()=>{$('ov').hidden=true};
+function speak(t){if(!sound)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='es-AR';u.rate=.95;const v=speechSynthesis.getVoices().find(x=>/^es/i.test(x.lang));if(v)u.voice=v;speechSynthesis.cancel();setTimeout(()=>speechSynthesis.speak(u),700)}catch(e){}}
+$('list').onclick=e=>{const r=e.target.closest('.row');if(!r)return;const k=+r.dataset.k,a=lastL[k];if(!a)return;simStep=(k===simK)?(simStep+1)%3:0;simK=k;const dur=a.o?a.b-a.a+1440:a.b-a.a,left=[dur/2,12,3][simStep];sim=(a.a+dur-left+1440)%1440;lastKey='';tick()};
+let demoT=[];function stopDemo(){demoT.forEach(clearTimeout);demoT=[];$('demo').textContent='▶ Ver demo'}
+$('real').onclick=()=>{stopDemo();sim=null;simK=-1;lastKey='';tick()};
+$('demo').onclick=()=>{if(demoT.length){stopDemo();$('real').click();return}
+  const L=lastL.length?lastL:today(),a=L.find(x=>x.i==='comida')||L[0],b=L[(L.indexOf(a)+1)%L.length];if(!a)return;
+  const end=a.o?(a.b+1440):a.b,steps=[a.a+20,end-14.9,end-4.9,b.a+.1];
+  $('demo').textContent='■ Parar demo';
+  steps.forEach((t,k)=>demoT.push(setTimeout(()=>{sim=((t%1440)+1440)%1440;tick()},k*9000)));
+  demoT.push(setTimeout(()=>{stopDemo();$('real').click()},steps.length*9000));
+};
 tick();setInterval(tick,1000);
 $('full').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
 let lock=null;async function wake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake()});wake();
-$('snd').onclick=()=>{sound=!sound;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}$('snd').classList.toggle('on',sound);$('snd').textContent=sound?'Sonido activado':'Activar sonido';if(sound)beep(2)};
+$('snd').onclick=()=>{sound=!sound;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}$('snd').classList.toggle('on',sound);$('snd').textContent=sound?'Sonido activado':'Activar sonido';if(sound){beep(2);speak('Sonido activado')}};
 let draft=[];
 function rowsHtml(){$('rows').innerHTML=draft.map((a,k)=>'<div class="er" data-k="'+k+'"><input id="n'+k+'" value="'+esc(a.n)+'" aria-label="Actividad"><input id="s'+k+'" type="time" value="'+esc(a.s)+'" aria-label="Desde"><input id="e'+k+'" type="time" value="'+esc(a.e)+'" aria-label="Hasta"><select id="i'+k+'" aria-label="Dibujo">'+Object.keys(INAMES).map(x=>'<option value="'+x+'"'+(x===a.i?' selected':'')+'>'+INAMES[x]+'</option>').join('')+'</select><input id="c'+k+'" type="color" value="'+esc(a.c)+'" aria-label="Color"><label><input id="w'+k+'" type="checkbox"'+(a.w?' checked':'')+' style="min-height:auto;width:auto"> L a V</label><button data-del="'+k+'" aria-label="Borrar">Borrar</button></div>').join('')}
 function readRows(){draft=draft.map((a,k)=>({n:$('n'+k).value.trim()||'Actividad',s:$('s'+k).value||'00:00',e:$('e'+k).value||'00:00',i:$('i'+k).value,c:$('c'+k).value,w:$('w'+k).checked?1:0}))}
@@ -177,9 +229,9 @@ $('cancel').onclick=()=>{$('ed').hidden=true};
 $('add').onclick=()=>{readRows();draft.push({n:'Nueva actividad',s:'18:00',e:'19:00',i:'libre',c:'#f05a28',w:0});rowsHtml()};
 $('reset').onclick=()=>{draft=DEF.map(a=>({...a}));rowsHtml()};
 $('rows').onclick=e=>{const k=e.target.dataset.del;if(k!==undefined){readRows();draft.splice(+k,1);rowsHtml()}};
-$('save').onclick=()=>{readRows();const bad=draft.find(a=>toMin(a.e)<=toMin(a.s));if(bad){alertBox('"'+bad.n+'": la hora de fin tiene que ser después del inicio.');return}acts=draft;try{localStorage.setItem('rutina',JSON.stringify(acts))}catch(e){}$('ed').hidden=true;lastKey='';tick()};
+$('save').onclick=()=>{readRows();const bad=draft.find(a=>toMin(a.e)===toMin(a.s));if(bad){alertBox('"'+bad.n+'": la hora de fin tiene que ser distinta del inicio.');return}acts=draft;try{localStorage.setItem('rutina3',JSON.stringify(acts))}catch(e){}$('ed').hidden=true;lastKey='';tick()};
 function alertBox(m){let p=document.querySelector('#ed .err');if(!p){p=document.createElement('p');p.className='err';p.style.cssText='color:#e0302a;font-weight:800';$('rows').after(p)}p.textContent=m}
 }
 </script>
-
-</body></html>
+</body>
+</html>
