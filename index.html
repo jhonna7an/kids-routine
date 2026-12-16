@@ -62,12 +62,12 @@ h1,h2,.f{font-family:Fredoka,Nunito,sans-serif;letter-spacing:-.01em}
 .date{font-size:clamp(18px,1.6vw,30px);color:#6d6680;color:var(--soft);text-transform:capitalize}
 .list{background:#ffffff;background:var(--card);border-radius:clamp(20px,2.4vw,40px);border:3px solid #efe2c8;border:3px solid var(--line);padding:clamp(10px,1.2vw,20px);display:grid;align-content:start;gap:6px;overflow:auto}
 .row{display:grid;grid-template-columns:max-content auto minmax(0,1fr);gap:clamp(10px,1vw,18px);align-items:center;padding:clamp(6px,.7vw,12px) clamp(8px,.9vw,16px);border-radius:18px;font-size:clamp(17px,1.45vw,28px)}
-.row .t{font:600 1em/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;color:#6d6680;color:var(--soft)}
+.row .t{min-width:10.2em;font:600 1em/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;color:#6d6680;color:var(--soft)}
 .row .d{width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;color:#fff}
 .row .d svg{width:70%;height:70%}
 .row .n{font-weight:800;overflow-wrap:anywhere}
 .row.past{opacity:.4}.row.past .n{text-decoration:line-through;text-decoration-thickness:2px}
-.row.cur{background:var(--c);color:#fff;font-size:clamp(19px,1.7vw,32px)}.row.cur .t{color:#fff}.row.cur .d{background:rgba(255,255,255,0.25)!important}
+.row.cur{background:var(--c);color:#fff;font-size:clamp(19px,1.7vw,32px)}.row.cur .t{color:#fff;font-size:.853em}.row.cur .d{background:rgba(255,255,255,0.25)!important}
 .row.nxt{outline:3px dashed var(--c);outline-offset:-3px}
 .tools{display:flex;gap:10px;flex-wrap:wrap}
 button{font:700 16px Nunito,sans-serif;min-height:44px;padding:0 16px;border-radius:14px;border:2px solid #efe2c8;border:2px solid var(--line);background:#ffffff;background:var(--card);color:#1d1a2b;color:var(--ink);cursor:pointer}
@@ -179,7 +179,7 @@ button.on{background:#2bb673;border-color:#2bb673;color:#fff}
     <button id="cancel">Cancelar</button>
   </div>
 </div></div>
-<div class="ver">v16</div>
+<div class="ver">v17</div>
 <script>
 if(!String.prototype.padStart){String.prototype.padStart=function(n,c){var s=String(this);c=c||' ';while(s.length<n)s=c+s;return s.slice(-n)}}
 if(!Array.prototype.find){Array.prototype.find=function(f){for(var i=0;i<this.length;i++)if(f(this[i],i,this))return this[i]}}
