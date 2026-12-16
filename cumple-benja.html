@@ -6,91 +6,72 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cumple de Benja</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* Countdown board for Benja's 7th birthday. Same family as the routine board:
-   warm cream ground, deep ink, Fredoka. Fixed 1920x1080 stage scaled to fit (older TV browsers). */
+/* Countdown for Benja's 7th birthday over his wallpaper (cumple-fondo.jpg, 1920x1080).
+   Fixed 1920x1080 stage scaled to fit, so the numbers stay inside the blue panel on any screen. */
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:#fff6e6;color:#1d1a2b;font:600 16px/1.3 Nunito,system-ui,sans-serif;overflow:hidden}
-.stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0;padding:56px 72px;display:flex;flex-direction:column;justify-content:space-between}
-.f{font-family:Fredoka,Nunito,sans-serif}
-.top{display:flex;align-items:center;justify-content:space-between}
-.top h1{font:700 104px/1 Fredoka,sans-serif;margin:0;letter-spacing:-1px}
-.top h1 b{color:#e6397a}
-.top p{font:600 40px/1.2 Fredoka,sans-serif;margin:14px 0 0;color:#6d6680}
-.seven{width:250px;height:250px;border-radius:50%;background:#2f7de1;color:#fff;display:flex;align-items:center;justify-content:center;font:700 200px/1 Fredoka,sans-serif;box-shadow:0 14px 0 #1f5fb3;animation:bob 2.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-14px) rotate(4deg)}}
-.label{font:700 46px/1 Fredoka,sans-serif;color:#6d6680;margin-bottom:22px}
-.boxes{display:flex}
-.box{flex:1;background:#fff;border:4px solid #efe2c8;border-radius:44px;padding:30px 10px 26px;text-align:center;margin-right:28px}
-.box:last-child{margin-right:0}
-.box .n{font:700 230px/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums}
-.box .u{font:700 44px/1 Fredoka,sans-serif;color:#6d6680;margin-top:10px}
-.box.d{background:#e6397a;border-color:#e6397a;color:#fff}.box.d .u{color:#fff;opacity:.9}
-.box.h .n{color:#2f7de1}.box.m .n{color:#20a865}.box.s .n{color:#f08a00}
-.road{position:relative;height:150px}
-.road .lane{position:absolute;left:0;right:150px;bottom:20px;height:56px;background:#3b3566;border-radius:28px}
-.road .lane i{position:absolute;left:30px;right:30px;top:25px;border-top:6px dashed #ffd23f}
-.road .flag{position:absolute;right:0;bottom:0;width:140px;height:150px}
-.road .car{position:absolute;bottom:42px;width:190px;height:100px;margin-left:-95px;transition:left 1s linear}
-.nights{position:absolute;left:0;top:0;font:700 38px/1 Fredoka,sans-serif;color:#3b3566}
-.ov{position:fixed;top:0;left:0;right:0;bottom:0;background:#e6397a;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
-.ov h2{font:700 16vh/1 Fredoka,sans-serif;margin:0}
-.ov p{font:700 7vh/1.1 Fredoka,sans-serif;margin:3vh 0 0}
-.ov .big{font:700 40vh/1 Fredoka,sans-serif;animation:bob 1.6s ease-in-out infinite}
+body{background:#0b1d4a;overflow:hidden;font-family:Fredoka,Nunito,system-ui,sans-serif}
+.stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:url(cumple-fondo.jpg) center/cover no-repeat}
+/* blue panel in the wallpaper: x 568-1320, y 422-610 */
+.panel{position:absolute;left:568px;top:422px;width:752px;height:188px;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 18px 2px rgba(80,170,255,.35) inset}50%{box-shadow:0 0 40px 8px rgba(80,170,255,.75) inset}}
+.days{font-size:150px;font-weight:700;line-height:1;color:#ffd23f;text-shadow:0 6px 0 #c2410c,0 0 26px rgba(255,210,63,.6);font-variant-numeric:tabular-nums}
+.clock{margin-left:34px;text-align:left}
+.clock .t{font-size:62px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:2px}
+.clock .l{font-size:22px;font-weight:600;opacity:.85;margin-top:8px;letter-spacing:1px}
+.shine{position:absolute;left:568px;top:422px;width:752px;height:188px;border-radius:18px;overflow:hidden;pointer-events:none}
+.shine i{position:absolute;top:-20%;left:-30%;width:120px;height:140%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.28),rgba(255,255,255,0));transform:skewX(-20deg);animation:sweep 4s ease-in-out infinite}
+@keyframes sweep{0%,60%{left:-30%}100%{left:130%}}
+/* smoke puffs behind the red car (bottom-left) and blue car (bottom-right) */
+.puff{position:absolute;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);animation:puff 1.6s ease-out infinite;opacity:0}
+@keyframes puff{0%{transform:translate(0,0) scale(.4);opacity:.9}100%{transform:translate(-90px,-30px) scale(2.2);opacity:0}}
+/* little racer zooming along the bottom track */
+.racer{position:absolute;top:952px;left:-260px;width:200px;height:70px;animation:race 7s linear infinite}
+@keyframes race{0%{left:-260px}45%,100%{left:2000px}}
+.racer .lines{position:absolute;left:-120px;top:22px;width:120px;height:30px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.9) 0 4px,transparent 4px 12px);opacity:.7}
+.nights{position:absolute;left:0;right:0;top:1022px;text-align:center;color:#fff;font-size:36px;font-weight:700;text-shadow:0 3px 0 #1d1a2b,0 0 12px rgba(0,0,0,.6)}
+.ov{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(230,57,122,.92);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;z-index:5}
+.ov h2{font-size:16vh;line-height:1;margin:0}
+.ov p{font-size:7vh;line-height:1.1;margin:3vh 0 0}
+.ov .big{font-size:40vh;line-height:1;font-weight:700;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4vh) rotate(5deg)}}
 .cf{position:absolute;top:-6vh;width:22px;height:40px;border-radius:4px;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(120vh) rotate(760deg)}}
-.back{position:fixed;left:12px;bottom:10px;font:700 18px Nunito,sans-serif;color:#6d6680;text-decoration:none;opacity:.6;z-index:5}
-@media (prefers-reduced-motion:reduce){.seven,.ov .big,.cf{animation:none}}
+.back{position:fixed;left:12px;bottom:10px;font:700 18px Nunito,sans-serif;color:#fff;text-decoration:none;opacity:.5;z-index:6}
+@media (prefers-reduced-motion:reduce){.panel,.shine i,.puff,.racer,.ov .big,.cf{animation:none}.racer,.puff{display:none}}
 </style>
 </head>
 <body>
 <div class="stage" id="stage">
-  <div class="top">
-    <div>
-      <h1>¡Cumple de <b>Benja</b>!</h1>
-      <p id="when">Jueves 7 de enero · cumple 7 años</p>
-    </div>
-    <div class="seven">7</div>
+  <div class="panel">
+    <div class="days" id="dd">--</div>
+    <div class="clock"><div class="t" id="hms">--:--:--</div><div class="l">HORAS · MIN · SEG</div></div>
   </div>
-  <div>
-    <div class="label">Faltan</div>
-    <div class="boxes">
-      <div class="box d"><div class="n" id="dd">--</div><div class="u" id="du">días</div></div>
-      <div class="box h"><div class="n" id="hh">--</div><div class="u" id="hu">horas</div></div>
-      <div class="box m"><div class="n" id="mm">--</div><div class="u" id="mu">minutos</div></div>
-      <div class="box s"><div class="n" id="ss">--</div><div class="u" id="su">segundos</div></div>
-    </div>
-  </div>
-  <div class="road">
-    <div class="nights" id="nights"></div>
-    <div class="lane"><i></i></div>
-    <svg class="car" id="car" viewBox="0 0 190 100" aria-hidden="true">
-      <path d="M20 66 L28 40 Q32 30 44 30 L112 30 Q122 30 130 38 L150 56 L172 60 Q182 62 182 72 L182 80 L8 80 L8 72 Q8 66 20 66z" fill="#ff3b3b"/>
-      <path d="M48 38 L76 38 L76 56 L38 56z M84 38 L110 38 Q116 38 120 42 L134 56 L84 56z" fill="#cfeeff"/>
-      <circle cx="48" cy="80" r="16" fill="#1d1a2b"/><circle cx="48" cy="80" r="6" fill="#efe2c8"/>
-      <circle cx="146" cy="80" r="16" fill="#1d1a2b"/><circle cx="146" cy="80" r="6" fill="#efe2c8"/>
-      <text x="96" y="74" font-size="22" font-weight="700" fill="#fff" font-family="Fredoka,sans-serif" text-anchor="middle">7</text>
-    </svg>
-    <svg class="flag" viewBox="0 0 140 150" aria-hidden="true">
-      <rect x="20" y="10" width="8" height="140" fill="#1d1a2b"/>
-      <g transform="translate(28 12)">
-        <rect width="100" height="64" fill="#fff" stroke="#1d1a2b" stroke-width="3"/>
-        <rect x="0" y="0" width="20" height="16" fill="#1d1a2b"/><rect x="40" y="0" width="20" height="16" fill="#1d1a2b"/><rect x="80" y="0" width="20" height="16" fill="#1d1a2b"/>
-        <rect x="20" y="16" width="20" height="16" fill="#1d1a2b"/><rect x="60" y="16" width="20" height="16" fill="#1d1a2b"/>
-        <rect x="0" y="32" width="20" height="16" fill="#1d1a2b"/><rect x="40" y="32" width="20" height="16" fill="#1d1a2b"/><rect x="80" y="32" width="20" height="16" fill="#1d1a2b"/>
-        <rect x="20" y="48" width="20" height="16" fill="#1d1a2b"/><rect x="60" y="48" width="20" height="16" fill="#1d1a2b"/>
-      </g>
+  <div class="shine"><i></i></div>
+  <i class="puff" style="left:60px;top:830px"></i>
+  <i class="puff" style="left:110px;top:850px;animation-delay:.5s"></i>
+  <i class="puff" style="left:30px;top:870px;animation-delay:1s"></i>
+  <i class="puff" style="left:1330px;top:780px;animation-delay:.25s"></i>
+  <i class="puff" style="left:1370px;top:800px;animation-delay:.85s"></i>
+  <div class="racer"><span class="lines"></span>
+    <svg viewBox="0 0 200 70" width="200" height="70" aria-hidden="true">
+      <path d="M14 48 L24 28 Q28 20 40 20 L120 20 Q130 20 140 28 L160 42 L184 46 Q194 48 194 56 L194 60 L6 60 L6 54 Q6 48 14 48z" fill="#ffd23f"/>
+      <path d="M44 26 L74 26 L74 40 L36 40z M82 26 L116 26 Q122 26 128 32 L138 40 L82 40z" fill="#1d1a2b" opacity=".75"/>
+      <path d="M150 44 L180 50" stroke="#ff3b3b" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="46" cy="60" r="12" fill="#1d1a2b"/><circle cx="46" cy="60" r="5" fill="#ccc"/>
+      <circle cx="156" cy="60" r="12" fill="#1d1a2b"/><circle cx="156" cy="60" r="5" fill="#ccc"/>
+      <text x="100" y="52" font-size="18" font-weight="700" fill="#ff3b3b" font-family="Fredoka,sans-serif" text-anchor="middle">7</text>
     </svg>
   </div>
+  <div class="nights" id="nights"></div>
 </div>
 <div class="ov" id="ov" style="display:none"></div>
 <a class="back" href="index.html">← Rutina</a>
 <script>
-// Midnight of 7 Jan 2027 in Buenos Aires (UTC-3) = 03:00 UTC. Car starts at his last birthday.
+// Midnight of 7 Jan 2027 in Buenos Aires (UTC-3) = 03:00 UTC.
 var TARGET = Date.UTC(2027, 0, 7, 3, 0, 0);
-var START = Date.UTC(2026, 0, 7, 3, 0, 0);
 var DAY_END = TARGET + 24 * 3600 * 1000;
 function $(id){ return document.getElementById(id); }
 function pad(n){ return (n < 10 ? '0' : '') + n; }
@@ -103,7 +84,7 @@ function fit(){
 var party = false;
 function showParty(){
   if (party) return; party = true;
-  var C = ['#ffd23f', '#ffffff', '#2f7de1', '#2bd47d', '#7fd4ff', '#ff7a1a'], cf = '';
+  var C = ['#ffd23f', '#ffffff', '#2f7de1', '#2bd47d', '#ff7a1a', '#ff3b3b'], cf = '';
   for (var k = 0; k < 60; k++) {
     cf += '<i class="cf" style="left:' + (Math.random() * 100).toFixed(1) + '%;background:' + C[k % 6] +
       ';animation-duration:' + (3 + Math.random() * 3).toFixed(2) + 's;animation-delay:' + (Math.random() * 3).toFixed(2) + 's"></i>';
@@ -114,21 +95,12 @@ function showParty(){
 }
 function tick(){
   var now = new Date().getTime(), left = TARGET - now;
-  if (left <= 0) {
-    if (now < DAY_END) showParty();
-    left = 0;
-  }
-  var sec = Math.floor(left / 1000),
-      d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600),
-      m = Math.floor(sec % 3600 / 60), s = sec % 60;
-  $('dd').innerHTML = d; $('du').innerHTML = d === 1 ? 'día' : 'días';
-  $('hh').innerHTML = pad(h); $('hu').innerHTML = h === 1 ? 'hora' : 'horas';
-  $('mm').innerHTML = pad(m); $('mu').innerHTML = m === 1 ? 'minuto' : 'minutos';
-  $('ss').innerHTML = pad(s); $('su').innerHTML = s === 1 ? 'segundo' : 'segundos';
+  if (left <= 0) { if (now < DAY_END) showParty(); left = 0; }
+  var sec = Math.floor(left / 1000), d = Math.floor(sec / 86400);
+  $('dd').innerHTML = d;
+  $('hms').innerHTML = pad(Math.floor(sec % 86400 / 3600)) + ':' + pad(Math.floor(sec % 3600 / 60)) + ':' + pad(sec % 60);
   var nights = Math.ceil(left / 86400000);
-  $('nights').innerHTML = left <= 0 ? '¡Llegamos!' : (nights === 1 ? '¡Solo 1 noche más! 🌙' : 'Quedan ' + nights + ' noches 🌙');
-  var frac = Math.max(0, Math.min(1, (now - START) / (TARGET - START)));
-  $('car').style.left = (95 + frac * (1920 - 144 - 150 - 190)) + 'px';
+  $('nights').innerHTML = left <= 0 ? '' : (nights === 1 ? '¡Solo 1 noche más!' : 'Quedan ' + nights + ' noches');
 }
 window.onresize = fit;
 fit(); tick(); setInterval(tick, 1000);
