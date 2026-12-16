@@ -27,10 +27,8 @@ body{background:#0b1d4a;overflow:hidden;font-family:Fredoka,Nunito,system-ui,san
 /* smoke puffs behind the red car (bottom-left) and blue car (bottom-right) */
 .puff{position:absolute;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);animation:puff 1.6s ease-out infinite;opacity:0}
 @keyframes puff{0%{transform:translate(0,0) scale(.4);opacity:.9}100%{transform:translate(-90px,-30px) scale(2.2);opacity:0}}
-/* little racer zooming along the bottom track */
-.racer{position:absolute;top:952px;left:-260px;width:200px;height:70px;animation:race 7s linear infinite}
-@keyframes race{0%{left:-260px}45%,100%{left:2000px}}
-.racer .lines{position:absolute;left:-120px;top:22px;width:120px;height:30px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.9) 0 4px,transparent 4px 12px);opacity:.7}
+.lamp{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,240,.95) 0,rgba(255,255,220,.5) 25%,rgba(255,255,200,0) 65%);animation:lamp 3s ease-in-out infinite;opacity:0}
+@keyframes lamp{0%,70%,100%{opacity:0;transform:scale(.6)}78%{opacity:1;transform:scale(1.3)}86%{opacity:.2}92%{opacity:1;transform:scale(1.2)}}
 .nights{position:absolute;left:0;right:0;top:1022px;text-align:center;color:#fff;font-size:36px;font-weight:700;text-shadow:0 3px 0 #1d1a2b,0 0 12px rgba(0,0,0,.6)}
 .ov{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(230,57,122,.92);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;z-index:5}
 .ov h2{font-size:16vh;line-height:1;margin:0}
@@ -40,7 +38,7 @@ body{background:#0b1d4a;overflow:hidden;font-family:Fredoka,Nunito,system-ui,san
 .cf{position:absolute;top:-6vh;width:22px;height:40px;border-radius:4px;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(120vh) rotate(760deg)}}
 .back{position:fixed;left:12px;bottom:10px;font:700 18px Nunito,sans-serif;color:#fff;text-decoration:none;opacity:.5;z-index:6}
-@media (prefers-reduced-motion:reduce){.panel,.shine i,.puff,.racer,.ov .big,.cf{animation:none}.racer,.puff{display:none}}
+@media (prefers-reduced-motion:reduce){.panel,.shine i,.puff,.lamp,.ov .big,.cf{animation:none}.puff{display:none}}
 </style>
 </head>
 <body>
@@ -55,16 +53,7 @@ body{background:#0b1d4a;overflow:hidden;font-family:Fredoka,Nunito,system-ui,san
   <i class="puff" style="left:30px;top:870px;animation-delay:1s"></i>
   <i class="puff" style="left:1330px;top:780px;animation-delay:.25s"></i>
   <i class="puff" style="left:1370px;top:800px;animation-delay:.85s"></i>
-  <div class="racer"><span class="lines"></span>
-    <svg viewBox="0 0 200 70" width="200" height="70" aria-hidden="true">
-      <path d="M14 48 L24 28 Q28 20 40 20 L120 20 Q130 20 140 28 L160 42 L184 46 Q194 48 194 56 L194 60 L6 60 L6 54 Q6 48 14 48z" fill="#ffd23f"/>
-      <path d="M44 26 L74 26 L74 40 L36 40z M82 26 L116 26 Q122 26 128 32 L138 40 L82 40z" fill="#1d1a2b" opacity=".75"/>
-      <path d="M150 44 L180 50" stroke="#ff3b3b" stroke-width="6" stroke-linecap="round"/>
-      <circle cx="46" cy="60" r="12" fill="#1d1a2b"/><circle cx="46" cy="60" r="5" fill="#ccc"/>
-      <circle cx="156" cy="60" r="12" fill="#1d1a2b"/><circle cx="156" cy="60" r="5" fill="#ccc"/>
-      <text x="100" y="52" font-size="18" font-weight="700" fill="#ff3b3b" font-family="Fredoka,sans-serif" text-anchor="middle">7</text>
-    </svg>
-  </div>
+  <i class="lamp" style="left:438px;top:810px"></i><i class="lamp" style="left:477px;top:812px"></i><i class="lamp" style="left:645px;top:837px"></i><i class="lamp" style="left:678px;top:838px"></i>
   <div class="nights" id="nights"></div>
 </div>
 <div class="ov" id="ov" style="display:none"></div>
