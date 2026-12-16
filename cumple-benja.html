@@ -10,6 +10,7 @@
 <style>
 /* Countdown for Benja's 7th birthday over his wallpaper (cumple-fondo.jpg, 1920x1080).
    Fixed 1920x1080 stage scaled to fit, so the numbers stay inside the blue panel on any screen. */
+@font-face{font-family:'Russo One';src:url(fonts/russo-one-latin-400-normal.woff2) format('woff2'),url(fonts/russo-one-latin-400-normal.woff) format('woff');font-display:block}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:#0b1d4a;overflow:hidden;font-family:Fredoka,Nunito,system-ui,sans-serif}
@@ -17,27 +18,33 @@ body{background:#0b1d4a;overflow:hidden;font-family:Fredoka,Nunito,system-ui,san
 /* blue panel in the wallpaper: x 568-1320, y 422-610 */
 .panel{position:absolute;left:568px;top:422px;width:752px;height:188px;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;animation:glow 2s ease-in-out infinite}
 @keyframes glow{0%,100%{box-shadow:0 0 18px 2px rgba(80,170,255,.35) inset}50%{box-shadow:0 0 40px 8px rgba(80,170,255,.75) inset}}
-.days{font-size:150px;font-weight:700;line-height:1;color:#ffd23f;text-shadow:0 6px 0 #c2410c,0 0 26px rgba(255,210,63,.6);font-variant-numeric:tabular-nums}
+.days{font-family:"Russo One",Fredoka,sans-serif;font-size:160px;line-height:1;color:#ffd23f;background:linear-gradient(180deg,#fff6a8 0%,#ffd23f 45%,#ff9f1a 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:5px #1d1a2b;paint-order:stroke fill;filter:drop-shadow(0 6px 0 #c2410c) drop-shadow(0 0 18px rgba(255,210,63,.55));transform:skewX(-8deg);padding:0 14px}
 .clock{margin-left:34px;text-align:left}
-.clock .t{font-size:62px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:2px}
-.clock .l{font-size:22px;font-weight:600;opacity:.85;margin-top:8px;letter-spacing:1px}
+.clock .t{font-family:"Russo One",Fredoka,sans-serif;font-size:66px;line-height:1;letter-spacing:2px;color:#fff;background:linear-gradient(180deg,#ffffff 0%,#dfe6ee 50%,#9aa7b5 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:3px #0b1d4a;paint-order:stroke fill;filter:drop-shadow(0 4px 0 #0b1d4a);transform:skewX(-8deg)}
+.clock .l{font-family:"Russo One",Fredoka,sans-serif;font-size:20px;opacity:.85;margin-top:10px;letter-spacing:2px;transform:skewX(-8deg)}
 .shine{position:absolute;left:568px;top:422px;width:752px;height:188px;border-radius:18px;overflow:hidden;pointer-events:none}
 .shine i{position:absolute;top:-20%;left:-30%;width:120px;height:140%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.28),rgba(255,255,255,0));transform:skewX(-20deg);animation:sweep 4s ease-in-out infinite}
 @keyframes sweep{0%,60%{left:-30%}100%{left:130%}}
 /* smoke puffs behind the red car (bottom-left) and blue car (bottom-right) */
-.puff{position:absolute;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);animation:puff 1.6s ease-out infinite;opacity:0}
-@keyframes puff{0%{transform:translate(0,0) scale(.4);opacity:.9}100%{transform:translate(-90px,-30px) scale(2.2);opacity:0}}
+.puff{position:absolute;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(235,235,240,.5) 40%,rgba(255,255,255,0) 70%);animation:puff 1.8s ease-out infinite;opacity:0}
+.puff.l{animation-name:puffL}
+@keyframes puffL{0%{transform:translate(0,0) scale(.4);opacity:.9}100%{transform:translate(110px,-30px) scale(2.4);opacity:0}}
+@keyframes puff{0%{transform:translate(0,0) scale(.4);opacity:.9}100%{transform:translate(-120px,-40px) scale(2.6);opacity:0}}
 .lamp{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,240,.95) 0,rgba(255,255,220,.5) 25%,rgba(255,255,200,0) 65%);animation:lamp 3s ease-in-out infinite;opacity:0}
 @keyframes lamp{0%,70%,100%{opacity:0;transform:scale(.6)}78%{opacity:1;transform:scale(1.3)}86%{opacity:.2}92%{opacity:1;transform:scale(1.2)}}
 .car{position:absolute;pointer-events:none}
 .car img{display:block}
-.car.rojo{left:0;top:600px;width:720px;height:380px;animation:rumble .18s linear infinite,lungeR 5s ease-in-out infinite}
-.car.azul{left:1300px;top:665px;width:550px;height:240px;animation:rumble .2s linear infinite,lungeA 5s ease-in-out 2.5s infinite}
-.car.rojo img,.car.azul img{animation:none}
+.car.rojo{left:0;top:600px;width:720px;height:380px;animation:lungeR 5s ease-in-out infinite}
+.car.azul{left:1300px;top:665px;width:550px;height:240px;animation:lungeA 5s ease-in-out 2.5s infinite}
+.car img{animation:vib .11s linear infinite}
+.car.azul img{animation-duration:.13s}.car.amarillo img{animation-duration:.1s}
+@keyframes vib{0%{transform:translate(0,0)}25%{transform:translate(1.5px,-2px)}50%{transform:translate(-1px,1.5px)}75%{transform:translate(1.5px,1px)}100%{transform:translate(0,0)}}
+.car.amarillo{left:160px;top:235px;width:290px;height:175px;animation:lungeY 6s ease-in-out 1.2s infinite}
+@keyframes lungeY{0%,60%,100%{transform:translate(0,0)}72%{transform:translate(12px,6px)}84%{transform:translate(3px,1px)}}
+.wv{position:absolute;pointer-events:none;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
 @keyframes rumble{0%,100%{margin-top:0}50%{margin-top:2px}}
 @keyframes lungeR{0%,60%,100%{transform:translate(0,0) rotate(0)}70%{transform:translate(-8px,2px) rotate(-.6deg)}80%{transform:translate(26px,8px) rotate(.8deg)}90%{transform:translate(6px,2px)}}
 @keyframes lungeA{0%,60%,100%{transform:translate(0,0)}70%{transform:translate(8px,0)}80%{transform:translate(-26px,6px)}90%{transform:translate(-6px,1px)}}
-.nights{position:absolute;left:0;right:0;top:1022px;text-align:center;color:#fff;font-size:36px;font-weight:700;text-shadow:0 3px 0 #1d1a2b,0 0 12px rgba(0,0,0,.6)}
 .ov{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(230,57,122,.92);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;z-index:5}
 .ov h2{font-size:16vh;line-height:1;margin:0}
 .ov p{font-size:7vh;line-height:1.1;margin:3vh 0 0}
@@ -46,7 +53,9 @@ body{background:#0b1d4a;overflow:hidden;font-family:Fredoka,Nunito,system-ui,san
 .cf{position:absolute;top:-6vh;width:22px;height:40px;border-radius:4px;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(120vh) rotate(760deg)}}
 .back{position:fixed;left:12px;bottom:10px;font:700 18px Nunito,sans-serif;color:#fff;text-decoration:none;opacity:.5;z-index:6}
-@media (prefers-reduced-motion:reduce){.panel,.shine i,.puff,.lamp,.car,.ov .big,.cf{animation:none}.puff{display:none}}
+@media (prefers-reduced-motion:reduce){.panel,.shine i,.puff,.lamp,.car,.ov .big,.cf{animation:none}.puff{position:absolute;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(235,235,240,.5) 40%,rgba(255,255,255,0) 70%);animation:puff 1.8s ease-out infinite;opacity:0}
+.puff.l{animation-name:puffL}
+@keyframes puffL{0%{transform:translate(0,0) scale(.4);opacity:.9}100%{transform:translate(110px,-30px) scale(2.4);opacity:0}}
 </style>
 </head>
 <body>
@@ -56,18 +65,15 @@ body{background:#0b1d4a;overflow:hidden;font-family:Fredoka,Nunito,system-ui,san
     <div class="clock"><div class="t" id="hms">--:--:--</div><div class="l">HORAS · MIN · SEG</div></div>
   </div>
   <div class="shine"><i></i></div>
-  <i class="puff" style="left:60px;top:830px"></i>
-  <i class="puff" style="left:110px;top:850px;animation-delay:.5s"></i>
-  <i class="puff" style="left:30px;top:870px;animation-delay:1s"></i>
-  <i class="puff" style="left:1330px;top:780px;animation-delay:.25s"></i>
-  <i class="puff" style="left:1370px;top:800px;animation-delay:.85s"></i>
+  <div id="waves"></div>
+  <div class="car amarillo"><img src="auto-amarillo.png?v=4" alt=""></div>
+  <i class="puff " style="left:35px;top:809px;animation-delay:0.00s"></i><i class="puff " style="left:40px;top:803px;animation-delay:0.26s"></i><i class="puff " style="left:19px;top:834px;animation-delay:0.51s"></i><i class="puff " style="left:21px;top:823px;animation-delay:0.77s"></i><i class="puff " style="left:52px;top:803px;animation-delay:1.03s"></i><i class="puff " style="left:47px;top:813px;animation-delay:1.29s"></i><i class="puff " style="left:17px;top:805px;animation-delay:1.54s"></i><i class="puff " style="left:152px;top:866px;animation-delay:0.00s"></i><i class="puff " style="left:129px;top:855px;animation-delay:0.36s"></i><i class="puff " style="left:130px;top:875px;animation-delay:0.72s"></i><i class="puff " style="left:152px;top:843px;animation-delay:1.08s"></i><i class="puff " style="left:161px;top:847px;animation-delay:1.44s"></i><i class="puff l" style="left:1309px;top:820px;animation-delay:0.00s"></i><i class="puff l" style="left:1335px;top:817px;animation-delay:0.30s"></i><i class="puff l" style="left:1298px;top:816px;animation-delay:0.60s"></i><i class="puff l" style="left:1332px;top:805px;animation-delay:0.90s"></i><i class="puff l" style="left:1298px;top:794px;animation-delay:1.20s"></i><i class="puff l" style="left:1297px;top:815px;animation-delay:1.50s"></i><i class="puff l" style="left:1273px;top:838px;animation-delay:0.00s"></i><i class="puff l" style="left:1291px;top:829px;animation-delay:0.45s"></i><i class="puff l" style="left:1299px;top:827px;animation-delay:0.90s"></i><i class="puff l" style="left:1301px;top:839px;animation-delay:1.35s"></i><i class="puff " style="left:160px;top:291px;animation-delay:0.00s"></i><i class="puff " style="left:131px;top:317px;animation-delay:0.45s"></i><i class="puff " style="left:161px;top:320px;animation-delay:0.90s"></i><i class="puff " style="left:137px;top:303px;animation-delay:1.35s"></i>
   <div class="car rojo"><img src="auto-rojo.png?v=2" alt=""><i class="lamp" style="left:438px;top:210px"></i><i class="lamp" style="left:477px;top:212px"></i><i class="lamp" style="left:645px;top:237px"></i><i class="lamp" style="left:678px;top:238px"></i></div>
   <div class="car azul"><img src="auto-azul.png?v=2" alt=""></div>
-  <div class="nights" id="nights"></div>
 </div>
 <div class="ov" id="ov" style="display:none"></div>
 <a class="back" href="index.html">← Rutina</a>
-<div style="position:fixed;right:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.45;z-index:6">v3</div>
+<div style="position:fixed;right:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.45;z-index:6">v5</div>
 <script>
 // Midnight of 7 Jan 2027 in Buenos Aires (UTC-3) = 03:00 UTC.
 var TARGET = Date.UTC(2027, 0, 7, 3, 0, 0);
@@ -98,8 +104,28 @@ function tick(){
   var sec = Math.floor(left / 1000), d = Math.floor(sec / 86400);
   $('dd').innerHTML = d;
   $('hms').innerHTML = pad(Math.floor(sec % 86400 / 3600)) + ':' + pad(Math.floor(sec % 3600 / 60)) + ':' + pad(sec % 60);
-  var nights = Math.ceil(left / 86400000);
-  $('nights').innerHTML = left <= 0 ? '' : (nights === 1 ? '¡Solo 1 noche más!' : 'Quedan ' + nights + ' noches');
+}
+
+// Waving pieces of the wallpaper: vertical strips of the same image, each bobbing with a phase delay.
+function ripple(x, y, w, h, n, amp, period, anchor, shape){
+  var css = '', html = '', sw = w / n, box = $('waves');
+  for (var i = 0; i < n; i++) {
+    var t = anchor === 'left' ? i / (n - 1) : anchor === 'right' ? 1 - i / (n - 1) : 1;
+    var a = (amp * Math.pow(t, shape)).toFixed(2), nm = 'r' + Math.round(x) + '_' + i;
+    css += '@keyframes ' + nm + '{0%,100%{transform:translateY(' + (-a) + 'px)}50%{transform:translateY(' + a + 'px)}}';
+    var lx = Math.round(x + i * sw);
+    html += '<i class="wv" style="left:' + lx + 'px;top:' + y + 'px;width:' + (Math.ceil(sw) + 1) + 'px;height:' + h +
+      'px;background-image:url(cumple-fondo.jpg?v=2);background-position:' + (-lx) + 'px ' + (-y) + 'px;background-size:1920px 1080px;animation:' +
+      nm + ' ' + period + 's ease-in-out ' + (-(anchor === 'right' ? (n - i) : i) / n * period).toFixed(2) + 's infinite"></i>';
+  }
+  var st = document.createElement('style'); st.innerHTML = css; document.head.appendChild(st);
+  box.innerHTML += html;
+}
+if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+  ripple(225, 0, 295, 305, 30, 9, 1.4, 'left', 1.2);      // left checkered flag
+  ripple(1420, 5, 300, 215, 30, 8, 1.5, 'right', 1.2);    // right checkered flag
+  ripple(480, 40, 420, 250, 36, 6, 1.6, 'right', 1.6);    // logo flame tail
+  ripple(720, 868, 430, 72, 40, 3, 0.9, 'both', 1);       // flames under BENJAMIN
 }
 window.onresize = fit;
 fit(); tick(); setInterval(tick, 1000);
